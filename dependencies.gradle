@@ -1,0 +1,13 @@
+dependencies {
+    implementation rfg.deobf('curse.maven:codechicken-lib-1-8-242818:2779848')
+    if (project.hasProperty('gtDevJar')) {
+        implementation files(gtDevJar)
+        implementation('com.cleanroommc:modularui:3.1.5') { transitive = false }
+    } else {
+        implementation rfg.deobf('curse.maven:gregtech-ce-unofficial-557242:5519022')
+    }
+    implementation('zone.rong:mixinbooter:10.2') { transitive = false }
+    implementation 'mezz.jei:jei_1.12.2:4.16.1.302'
+    runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
+    testImplementation 'junit:junit:4.13.2'
+}

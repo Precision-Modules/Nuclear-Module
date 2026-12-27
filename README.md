@@ -5,9 +5,22 @@ Minecraft 1.12.2 Forge add-on for stock GTCEu 2.8.10-beta and VoidStudioMC GregT
 CodeChickenLib and MixinBooter 10.2 or later. The VoidStudio fork also needs
 ModularUI 3.1.5. Use one target per instance. IC2 is unsupported.
 
+## Upgrading an existing plant
+
+Rebuild both heat exchangers and both custom turbines using the new JEI previews.
+Reactor layouts and machine IDs are unchanged. Dimensions are width × depth × height.
+
+| Machine | Size | Internal components |
+| --- | --- | --- |
+| EV Heat Exchanger | 3 × 3 × 5 | Titanium pipe casings |
+| ZPM Advanced Heat Exchanger | 5 × 5 × 5 | Tungstensteel pipe and robust tungstensteel casings |
+| LuV Superheated Steam Turbine | 3 × 5 × 3 | Titanium gearboxes and turbine casings |
+| ZPM Plasma Steam Turbine | 5 × 7 × 3 | Tungstensteel gearboxes and turbine casings |
+
 ## Starting a plant
 
 1. Use JEI to look up the assembler recipes and controller structure previews.
+   Look up coolant or steam uses in JEI to see fluid ratios and compatible machines.
    The EV, LuV and ZPM reactors have 1, 9 and 25 fuel hatch positions respectively.
    Supply maintenance hatches if enabled in GregTech.
 2. Mix reactor coolant from graphite dust and distilled water using circuit 14.
@@ -62,7 +75,9 @@ requires the VoidStudio development jar described in [AGENTS.md](AGENTS.md).
 
 Each command launches Minecraft, creates a new flat world named `NuclearSmoke-<uuid>`,
 assembles the seven multiblocks from their previews and runs assertions on the
-integrated server. The client closes automatically. A missing success marker fails
+integrated server. It also checks JEI catalysts and builds all nine fluid recipe
+layouts. Run `clean` with the same target flags after moving test packages to avoid
+stale Forge mod classes. The client closes automatically. A missing success marker fails
 the Gradle task. Test saves stay under the target's ignored `run/` directory.
 The checks use direct tank transfers and controller ticks. They do not drive GUI
 buttons or simulate a pipe network. Normal builds exclude the test mod.

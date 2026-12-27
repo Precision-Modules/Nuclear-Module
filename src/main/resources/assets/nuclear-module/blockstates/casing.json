@@ -4,13 +4,13 @@
     "variant=reactor": {
       "model": "minecraft:cube_all",
       "textures": {
-        "all": "gregtech:blocks/nuclear/casing_reactor"
+        "all": "nuclear-module:blocks/nuclear/casing_reactor"
       }
     },
     "variant=advanced_turbine": {
       "model": "minecraft:cube_all",
       "textures": {
-        "all": "gregtech:blocks/nuclear/casing_advanced_turbine"
+        "all": "nuclear-module:blocks/nuclear/casing_advanced_turbine"
       }
     }
   }

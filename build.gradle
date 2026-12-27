@@ -4,9 +4,9 @@ plugins {
 }
 
 version = mod_version
-group = 'com.precision'
+group = maven_group
 def voidStudio = project.hasProperty('gtDevJar')
-base.archivesName = voidStudio ? 'nuclear-module-voidstudio' : 'nuclear-module-gtceu'
+base.archivesName = archives_base_name + (voidStudio ? '-voidstudio' : '-gtceu')
 layout.buildDirectory.set(file(voidStudio ? 'build/voidstudio' : 'build/gtceu'))
 java {
     toolchain {
@@ -48,19 +48,7 @@ repositories {
 }
 
 
-dependencies {
-    implementation rfg.deobf('curse.maven:codechicken-lib-1-8-242818:2779848')
-    if (voidStudio) {
-        implementation files(gtDevJar)
-        implementation('com.cleanroommc:modularui:3.1.5') { transitive = false }
-    } else {
-        implementation rfg.deobf('curse.maven:gregtech-ce-unofficial-557242:5519022')
-    }
-    implementation('zone.rong:mixinbooter:10.2') { transitive = false }
-    runtimeOnly 'mezz.jei:jei_1.12.2:4.16.1.302'
-    runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
-    testImplementation 'junit:junit:4.13.2'
-}
+apply from: 'dependencies.gradle'
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {

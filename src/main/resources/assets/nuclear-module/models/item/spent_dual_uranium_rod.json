@@ -1,1 +1,1 @@
-{"parent": "item/generated", "textures": {"layer0": "gregtech:blocks/nuclear/dual_rod"}}
+{"parent": "item/generated", "textures": {"layer0": "nuclear-module:blocks/nuclear/dual_rod"}}

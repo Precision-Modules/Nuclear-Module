@@ -1,13 +1,14 @@
-package com.precision.nuclear;
+package com.precision.nuclear.common.blocks;
 
 import gregtech.api.block.VariantBlock;
+
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.util.IStringSerializable;
 
-public class BlockCasing extends VariantBlock<BlockCasing.Casings> {
+public class BlockNuclearCasing extends VariantBlock<BlockNuclearCasing.Casings> {
 
-    public BlockCasing() {
+    public BlockNuclearCasing() {
         super(Material.IRON);
         setTranslationKey("nuclear_module.casing");
         setHardness(5.0f);
@@ -22,7 +23,7 @@ public class BlockCasing extends VariantBlock<BlockCasing.Casings> {
 
         private final String name;
 
-        Casings(String name){
+        Casings(String name) {
             this.name = name;
         }
 

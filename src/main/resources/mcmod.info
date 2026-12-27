@@ -1,8 +1,9 @@
 [{
   "modid": "nuclear-module",
-  "name": "Precision Modules — Nuclear",
+  "name": "Precision: Modules — Nuclear",
   "description": "Closed-loop nuclear power for GregTech CEu.",
   "version": "${version}",
   "mcversion": "1.12.2",
-  "authorList": ["Precision Modules"]
+  "authorList": ["WALHAY"],
+  "dependencies": ["gregtech", "mixinbooter"]
 }]

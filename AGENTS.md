@@ -79,21 +79,24 @@ Update this section after meaningful changes. Keep unverified work explicit.
 ### Implementation as of 2026-12-27
 
 - [x] Default branch `master`, remote `origin`. Main Java package is `com.precision.nuclear`.
-  `NuclearModule` registers IDs 11200–11209. Keep IDs stable for saved worlds.
+  Keep Forge lifecycle in `NuclearModule`, logic in `api/capability/impl`, and content
+  in `common`. `NuclearMetaTileEntities` registers IDs 11200–11209. Keep IDs stable for saved worlds.
   The fork requires its own MTE registry before pre-init. Only that build includes
   `src/voidstudio/java/com/precision/nuclear/VoidStudioRegistry.java`.
 - [x] `NuclearReactor` uses the three source layouts. `FuelHatch` handles insertion
   and worn/spent items. `ReactorLogic` accumulates fractional coolant and caps warm-up
   at 1,200 ticks. Lower-tier rods halve power per tier. These are initial tuning
   choices. An empty slot contributes zero and a higher-tier rod trips the controller.
-- [x] `PlantFluids`, `ProcessHatch`, `PlantController`, `SteamPlant` and `SteamBalance`
+- [x] `NuclearFluids`, `ProcessHatch`, `HeatExchanger`, `SteamTurbine` and `SteamBalance`
   implement the two coolant loops, both exchangers, two turbines and shutdown.
+  Both exchangers and both turbines need rebuilding in older saves (see README).
   The large ports use GT's fluid hatches with 2,000,000,000 L capacity and accept
   general fluids. Each exchanger reserves two distinct output tanks. Trips are local.
   A water shortage trips the exchanger. The reactor stops when coolant runs out or
   its output fills. A full dynamo pauses generation.
-- [x] `Recipes` adds GT assembler, mixer and centrifuge recipes. English language
-  resources and reused Precision-Core artwork are under `src/main/resources/assets`.
+- [x] `NuclearRecipeLoader` registers machine-specific assembler recipes, coolant
+  mixing and fuel recycling. Keep English and Russian keys in sync under
+  `src/main/resources/assets/nuclear-module` alongside the ported artwork.
   See README.md for the operating sequence.
 - [x] Both targets compiled and loaded through Forge and JEI. Five JUnit tests
   per target cover steady-state power, fuel tiers, insertion, wear, warm-up,
@@ -114,6 +117,8 @@ Keep `run/gtceu` and `run/voidstudio` separate because the worldgen settings dif
 - [x] Check exchanger inputs and outputs, helium recovery, turbine energy stored
   in the dynamo, distilled water return, low water shutdown, reset and a blocked
   second output. Use direct tank transfers and explicit controller ticks.
+- [x] Check JEI categories, catalysts and layout creation for all nine fluid recipes
+  in `integration/jei`. Verify the ten controller and hatch crafts and all nine rods.
 - [ ] Manually check GUI controls, JEI presentation, hatch and rotor rendering,
   connected pipes under load, chunk unloading, inventory drops and disk reload.
 - [ ] Check a dedicated server and remote client synchronization. The integrated
