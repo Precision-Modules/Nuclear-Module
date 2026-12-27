@@ -1,0 +1,92 @@
+plugins {
+    id 'java-library'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.4'
+}
+
+version = mod_version
+group = 'com.precision'
+def voidStudio = project.hasProperty('gtDevJar')
+base.archivesName = voidStudio ? 'nuclear-module-voidstudio' : 'nuclear-module-gtceu'
+layout.buildDirectory.set(file(voidStudio ? 'build/voidstudio' : 'build/gtceu'))
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(8))
+        vendor.set(JvmVendorSpec.AZUL)
+    }
+    withSourcesJar()
+}
+
+minecraft {
+    mcVersion.set('1.12.2')
+    mcpMappingChannel.set('stable')
+    mcpMappingVersion.set('39')
+    useDependencyAccessTransformers.set(true)
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'CurseMaven'
+                url = 'https://cursemaven.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
+        }
+    }
+    maven {
+        name = 'CleanroomMC Maven'
+        url = 'https://maven.cleanroommc.com'
+    }
+    maven {
+        name = 'BlameJared Maven'
+        url = 'https://maven.blamejared.com'
+    }
+    mavenCentral()
+    mavenLocal() // Must be last for caching to work
+}
+
+
+dependencies {
+    implementation rfg.deobf('curse.maven:codechicken-lib-1-8-242818:2779848')
+    if (voidStudio) {
+        implementation files(gtDevJar)
+        implementation('com.cleanroommc:modularui:3.1.5') { transitive = false }
+    } else {
+        implementation rfg.deobf('curse.maven:gregtech-ce-unofficial-557242:5519022')
+    }
+    implementation('zone.rong:mixinbooter:10.2') { transitive = false }
+    runtimeOnly 'mezz.jei:jei_1.12.2:4.16.1.302'
+    runtimeOnly 'com.cleanroommc:osxnarratorblocker:1.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') { expand(version: project.version) }
+}
+
+if (voidStudio) sourceSets.main.java.srcDir 'src/voidstudio/java'
+
+// VoidStudio biome and ore definitions cannot be read by stock GTCEu.
+tasks.withType(com.gtnewhorizons.retrofuturagradle.minecraft.RunMinecraftTask).configureEach {
+    workingDir file(voidStudio ? 'run/voidstudio' : 'run/gtceu')
+    doFirst { workingDir.mkdirs() }
+}
+
+// Opt-in integration fixture. Keep its client entry point out of distributable jars.
+if (project.hasProperty('plantSmoke')) {
+    sourceSets.main.java.srcDir 'src/smoke/java'
+    layout.buildDirectory.set(file(voidStudio ? 'build/smoke-voidstudio' : 'build/smoke-gtceu'))
+    tasks.named('reobfJar') { enabled = false }
+    tasks.named('runClient') {
+        def result = layout.buildDirectory.file('plant-smoke.ok').get().asFile
+        systemProperty 'nuclear.smoke.result', result.absolutePath
+        doFirst { result.delete() }
+        doLast {
+            if (!result.isFile()) throw new GradleException('Plant integration checks failed. See the client log.')
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "variant=reactor": {
+      "model": "minecraft:cube_all",
+      "textures": {
+        "all": "gregtech:blocks/nuclear/casing_reactor"
+      }
+    },
+    "variant=advanced_turbine": {
+      "model": "minecraft:cube_all",
+      "textures": {
+        "all": "gregtech:blocks/nuclear/casing_advanced_turbine"
+      }
+    }
+  }
+}
